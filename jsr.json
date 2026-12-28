@@ -1,16 +1,18 @@
 {
     "name": "@goker/qr-core",
-    "version": "1.0.4",
+    "version": "1.0.8",
     "license": "MIT",
     "exports": "./src/index.ts",
-    "include": [
-        "LICENSE",
-        "README.md",
-        "RFC.md",
-        "src/**/*.ts"
-    ],
-    "exclude": [
-        "src/**/__tests__/**",
-        "src/**/tests/**"
-    ]
+    "publish": {
+        "include": [
+            "LICENSE",
+            "README.md",
+            "RFC.md",
+            "src/**/*.ts"
+        ],
+        "exclude": [
+            "src/**/__tests__/**",
+            "src/**/tests/**"
+        ]
+    }
 }

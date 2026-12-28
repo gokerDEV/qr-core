@@ -1,6 +1,6 @@
 {
   "name": "qr-core",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Deterministic, zero-dependency QR Code Model 2 encoder (matrix-only)",
   "type": "module",
   "main": "./dist/src/index.js",
@@ -11,6 +11,14 @@
       "import": "./dist/src/index.js",
       "default": "./dist/src/index.js"
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gokerDEV/qr-core.git"
+  },
+  "homepage": "https://github.com/gokerDEV/qr-core#readme",
+  "bugs": {
+    "url": "https://github.com/gokerDEV/qr-core/issues"
   },
   "keywords": [
     "qr",

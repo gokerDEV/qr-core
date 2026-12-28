@@ -173,10 +173,9 @@ export function writeFormatInformation(matrix: Matrix, ecc: EccLevel, maskId: Ma
 		// Split area
 		let x2: number;
 		let y2: number;
-		if (i < 8) {
+		if (i < 7) {
 			x2 = 8;
 			y2 = size - 1 - i;
-			if (y2 === size - 8) continue; // skip dark module
 		} else {
 			x2 = size - 15 + i;
 			y2 = 8;

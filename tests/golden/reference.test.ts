@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { encode } from "../../src/api/index";
+import type { EccLevel, MaskId } from "../../src/types/index";
 import { qrcodegen } from "../../vendor/qrcodegen";
 
 function compareMatrices(
@@ -73,5 +74,44 @@ describe("Reference matrix match (nayuki qrcodegen)", () => {
 		};
 
 		compareMatrices("v8-M mask2 byte", ours.matrix, refModules);
+	});
+
+	it("matches reference across all 32 (ecc, mask) pairs", () => {
+		const input = "hello world";
+		const bytes = new TextEncoder().encode(input);
+		const eccMap: Record<EccLevel, qrcodegen.QrCode.Ecc> = {
+			L: qrcodegen.QrCode.Ecc.LOW,
+			M: qrcodegen.QrCode.Ecc.MEDIUM,
+			Q: qrcodegen.QrCode.Ecc.QUARTILE,
+			H: qrcodegen.QrCode.Ecc.HIGH,
+		};
+
+		for (const ecc of ["L", "M", "Q", "H"] as const) {
+			for (let m = 0; m < 8; m++) {
+				const mask = m as MaskId;
+				const ours = encode(input, { ecc, mask, mode: "byte" });
+				const seg = qrcodegen.QrSegment.makeBytes(bytes);
+				const ref = qrcodegen.QrCode.encodeSegments(
+					[seg],
+					eccMap[ecc],
+					ours.version,
+					ours.version,
+					mask,
+					false,
+				);
+
+				const arr: boolean[] = [];
+				for (let y = 0; y < ref.size; y++) {
+					for (let x = 0; x < ref.size; x++) {
+						arr.push(ref.getModule(x, y));
+					}
+				}
+
+				compareMatrices(`ecc=${ecc} mask=${mask}`, ours.matrix, {
+					size: ref.size,
+					data: arr,
+				});
+			}
+		}
 	});
 });
