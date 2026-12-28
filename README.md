@@ -1,10 +1,12 @@
-# qr-core
+<a href="https://goker.dev">
+  <img align="right" src="./assets/logo-animation.svg" width="44" alt="goker" />
+</a>
 
-[![npm](https://img.shields.io/npm/v/qr-core?label=npm)](https://www.npmjs.com/package/qr-core)
-[![JSR](https://jsr.io/badges/@goker/qr-core)](https://jsr.io/@goker/qr-core)
-[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![buy me a coffee](https://img.shields.io/badge/buy%20me%20a%20coffee-support-yellow)](https://www.buymeacoffee.com/goker)
-[![github sponsor](https://img.shields.io/badge/sponsor-github-black)](https://github.com/sponsors/gokerDEV)
+[![License: MIT](https://img.shields.io/badge/license-MIT-111113.svg)](./LICENSE)
+[![npm](https://img.shields.io/npm/v/qr-core?label=npm&color=111113)](https://www.npmjs.com/package/qr-core)
+[![JSR](https://img.shields.io/jsr/v/%40goker/qr-core?label=jsr&color=111113)](https://jsr.io/@goker/qr-core)
+
+# qr-core
 
 Deterministic, zero-dependency QR Code Model 2 encoder for TypeScript/JavaScript. Outputs a binary module matrix and metadata only (no rendering).
 
@@ -182,6 +184,13 @@ npm test
 - Prefer small, well‑scoped PRs with tests.
 - Preserve strict typing and zero‑dependency policy.
 
-## License
+---
 
-MIT
+If you love free and open source software, [support me on GitHub](https://github.com/sponsors/gokerDEV).
+
+---
+<p>
+  <a href="https://goker.dev">
+    <img src="./assets/logo.svg" height="28" alt="goker" align="right" />
+  </a>
+</p>
